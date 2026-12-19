@@ -166,12 +166,12 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px soli
     <label>When do you need it? <small>Optional</small><input name="deadline" placeholder="For example, by the end of the month"></label>
     <input class="hp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
     <div class="err" id="err" role="alert"></div>
-    <div><button class="btn" type="submit" style="border:0;cursor:pointer;font:inherit;font-weight:500">Send inquiry</button></div>
+    <div><button class="btn" id="send" type="submit" style="border:0;cursor:pointer;font:inherit;font-weight:500">Send inquiry</button></div>
   </form>
 
   <div class="done" id="done" role="status">
-    <h3 id="done-h">Your inquiry is ready to send</h3>
-    <p id="done-p" style="color:var(--soft);margin:0">Press the button to open it in your email app, or copy it and email it to <a id="mail-a"></a>.</p>
+    <h3 id="done-h">Your inquiry didn't go through automatically</h3>
+    <p id="done-p" style="color:var(--soft);margin:0">You can still send it: open it in your email app, or copy it and email it to <a id="mail-a"></a>.</p>
     <pre id="msg"></pre>
     <div class="acts" id="acts">
       <a class="btn" id="open-mail" href="#">Open in email</a>
@@ -186,7 +186,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px soli
 // Settings: put the Fiverr profile link here once the gigs are live.
 const FIVERR_URL = "";
 // Optional: a form service address (for example a FormSubmit or Formspree link) so inquiries go straight to the inbox.
-const FORM_ENDPOINT = "";
+const FORM_ENDPOINT = "https://formsubmit.co/ajax/isaiahmelofficial@gmail.com";
 const EMAIL = "isaiahmelofficial@gmail.com";
 
 const fb=document.getElementById("fiverr-btn");
@@ -206,12 +206,15 @@ f.addEventListener("submit",async e=>{
   if(miss.length){err.textContent="Please add "+miss.join(", ")+".";return;}
   const subject="Project inquiry: "+d.type;
   const body=`Name: ${d.name}\nEmail: ${d.email}\nType: ${d.type}\nBudget: ${d.budget}\nDeadline: ${d.deadline||"Not given"}\n\n${d.details}`;
+  const send=document.getElementById("send");send.disabled=true;send.textContent="Sending…";
   if(FORM_ENDPOINT){
     try{
-      const r=await fetch(FORM_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({...d,_subject:subject})});
-      if(r.ok){f.style.display="none";document.getElementById("done-h").textContent="Thanks, your inquiry is sent";document.getElementById("done-p").textContent="I'll reply to "+d.email+" soon.";document.getElementById("msg").remove();document.getElementById("acts").remove();done.classList.add("show");return;}
+      const r=await fetch(FORM_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({name:d.name,email:d.email,project_type:d.type,budget:d.budget,deadline:d.deadline||"Not given",details:d.details,_subject:subject,_replyto:d.email,_template:"table",_captcha:"false",_honey:""})});
+      const j=await r.json().catch(()=>({}));
+      if(r.ok&&(j.success===true||j.success==="true")){f.style.display="none";document.getElementById("done-h").textContent="Thanks, your inquiry is sent";document.getElementById("done-p").textContent="I'll reply to "+d.email+" soon.";document.getElementById("msg").remove();document.getElementById("acts").remove();done.classList.add("show");return;}
     }catch(_){}
   }
+  send.disabled=false;send.textContent="Send inquiry";
   document.getElementById("msg").textContent="To: "+EMAIL+"\nSubject: "+subject+"\n\n"+body;
   const a=document.getElementById("mail-a");a.href="mailto:"+EMAIL;a.textContent=EMAIL;
   document.getElementById("open-mail").href="mailto:"+EMAIL+"?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
