@@ -42,8 +42,10 @@ nav .links a:hover{color:var(--ink)}
 .draw .cap{font-size:13px;color:var(--soft);margin-top:10px}
 svg .box{fill:var(--bg);stroke:var(--line);stroke-width:1.5}
 svg .hl{fill:var(--y);stroke:var(--line);stroke-width:1.5}
-svg text{fill:var(--ink);font:500 13px "Hanken Grotesk",sans-serif}
-svg text.s{font-weight:400;font-size:11px;fill:var(--soft)}
+svg text{fill:var(--ink);font:600 14px "Hanken Grotesk",sans-serif}
+svg text.s{font-weight:400;font-size:12px;fill:var(--ink);opacity:.8}
+svg text.on{fill:var(--yink);opacity:1}
+svg .hl{stroke:var(--yink)}
 svg .ar{stroke:var(--line);stroke-width:1.5;fill:none}
 svg .dim{stroke:var(--soft);stroke-width:1;stroke-dasharray:3 3;fill:none}
 section{padding-block:clamp(48px,7vw,88px);border-top:1px solid var(--hair)}
@@ -99,22 +101,22 @@ footer{font-size:13px;color:var(--soft);padding:24px 0}
       <defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
       <g style="color:var(--line)">
       <text x="0" y="22">A. Content automation pipeline</text>
-      <rect class="hl" x="0" y="44" width="120" height="64"/><text x="14" y="72">Config file</text><text class="s" x="14" y="92">topic, style, length</text>
-      <path class="ar" d="M120 76H172" marker-end="url(#m)"/>
-      <rect class="box" x="174" y="44" width="140" height="64"/><text x="188" y="72">Generator scripts</text><text class="s" x="188" y="92">script, assets, edit</text>
-      <path class="ar" d="M314 76H366" marker-end="url(#m)"/>
-      <rect class="box" x="368" y="44" width="120" height="64"/><text x="382" y="72">Render</text><text class="s" x="382" y="92">vertical video</text>
-      <path class="ar" d="M488 76H540" marker-end="url(#m)"/>
+      <rect class="hl" x="0" y="44" width="136" height="64"/><text class="on" x="14" y="72">Config file</text><text class="s on" x="14" y="92">topic, style, length</text>
+      <path class="ar" d="M136 76H176" marker-end="url(#m)"/>
+      <rect class="box" x="178" y="44" width="160" height="64"/><text x="192" y="72">Generator scripts</text><text class="s" x="192" y="92">script, assets, edit</text>
+      <path class="ar" d="M338 76H378" marker-end="url(#m)"/>
+      <rect class="box" x="380" y="44" width="120" height="64"/><text x="394" y="72">Render</text><text class="s" x="394" y="92">vertical video</text>
+      <path class="ar" d="M500 76H540" marker-end="url(#m)"/>
       <rect class="box" x="542" y="44" width="98" height="64"/><text x="556" y="72">Ready to</text><text x="556" y="90">post</text>
-      <path class="dim" d="M0 126H640"/><text class="s" x="0" y="144">one config in, a batch of finished short videos out</text>
+      <path class="dim" d="M0 126H640"/><text class="s" x="0" y="146">one config in, a batch of finished short videos out</text>
 
       <text x="0" y="200">B. Standalone map editor for Roblox</text>
       <rect class="box" x="0" y="222" width="150" height="64"/><text x="14" y="250">Map editor</text><text class="s" x="14" y="270">build the world</text>
-      <path class="ar" d="M150 254H212" marker-end="url(#m)"/>
-      <rect class="hl" x="214" y="222" width="150" height="64"/><text x="228" y="250">Exporter</text><text class="s" x="228" y="270">editor to Roblox format</text>
-      <path class="ar" d="M364 254H426" marker-end="url(#m)"/>
-      <rect class="box" x="428" y="222" width="212" height="64"/><text x="442" y="250">Roblox Studio</text><text class="s" x="442" y="270">map ready to play and script</text>
-      <path class="dim" d="M0 304H640"/><text class="s" x="0" y="322">worlds built outside Studio, then brought in</text>
+      <path class="ar" d="M150 254H210" marker-end="url(#m)"/>
+      <rect class="hl" x="212" y="222" width="160" height="64"/><text class="on" x="226" y="250">Exporter</text><text class="s on" x="226" y="270">to Roblox format</text>
+      <path class="ar" d="M372 254H432" marker-end="url(#m)"/>
+      <rect class="box" x="434" y="222" width="206" height="64"/><text x="448" y="250">Roblox Studio</text><text class="s" x="448" y="270">map ready to play and script</text>
+      <path class="dim" d="M0 304H640"/><text class="s" x="0" y="324">worlds built outside Studio, then brought in</text>
       </g>
     </svg>
     <figcaption class="cap">Two of the systems below, drawn as flows.</figcaption>
