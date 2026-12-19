@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Isaiah, software developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#1a1a19);
+--ink:light-dark(#111111,#ededea);
+--soft:light-dark(#55554f,#a9a9a3);
+--plane:light-dark(#d8d8d4,#2a2a28);
+--line:light-dark(#111111,#ededea);
+--hair:light-dark(#c9c9c4,#3a3a37);
+--y:#ffe600;--yink:#111}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-weight:500;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,5vw,52px);letter-spacing:-.01em}
+h2{font-size:clamp(28px,3.6vw,40px)}
+h3{font-size:22px;line-height:1.2}
+p{margin:0 0 .8em;max-width:68ch}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
+nav{border-bottom:1px solid var(--hair)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:18px;flex-wrap:wrap}
+nav .me{font-weight:700}
+nav .links{display:flex;gap:20px;flex-wrap:wrap;font-size:15px}
+nav .links a{text-decoration:none;color:var(--soft)}
+nav .links a:hover{color:var(--ink)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);padding-block:clamp(40px,7vw,88px);align-items:center}
+.hero p.lead{font-size:19px;color:var(--soft);margin-top:20px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:500;margin-top:16px;margin-right:10px}
+.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.draw{background:var(--plane);padding:clamp(14px,2.5vw,28px)}
+.draw svg{width:100%;height:auto;display:block}
+.draw .cap{font-size:13px;color:var(--soft);margin-top:10px}
+svg .box{fill:var(--bg);stroke:var(--line);stroke-width:1.5}
+svg .hl{fill:var(--y);stroke:var(--line);stroke-width:1.5}
+svg text{fill:var(--ink);font:500 13px "Hanken Grotesk",sans-serif}
+svg text.s{font-weight:400;font-size:11px;fill:var(--soft)}
+svg .ar{stroke:var(--line);stroke-width:1.5;fill:none}
+svg .dim{stroke:var(--soft);stroke-width:1;stroke-dasharray:3 3;fill:none}
+section{padding-block:clamp(48px,7vw,88px);border-top:1px solid var(--hair)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:32px}
+.head p{color:var(--soft);margin:0;max-width:52ch}
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:0;border-top:2px solid var(--line)}
+.svc div{padding:22px 22px 22px 0;border-bottom:1px solid var(--hair)}
+.svc h3{font-size:19px;margin-bottom:8px}
+.svc p{color:var(--soft);font-size:15.5px;margin:0}
+.proj{display:grid;grid-template-columns:minmax(0,1fr);max-width:860px;gap:clamp(20px,4vw,56px);padding-block:40px;border-top:2px solid var(--line)}
+.proj:first-of-type{border-top:2px solid var(--line)}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 18px}
+.tag{font-size:13px;border:1px solid var(--hair);padding:2px 10px}
+.tag.st{background:var(--y);color:var(--yink);border-color:var(--y)}
+dl{margin:0;display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px 16px}
+dt{font-weight:700;font-size:15px}
+dd{margin:0;font-size:15.5px}
+.samples{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(20px,3vw,40px)}
+.sample{border-top:2px solid var(--line);padding-top:18px;display:flex;flex-direction:column}
+.sample p{color:var(--soft);font-size:15.5px}
+.sample ul{margin:0 0 14px;padding-left:18px;font-size:15px}
+pre.out{background:var(--plane);margin:auto 0 0;padding:14px;font:12.5px/1.5 ui-monospace,Consolas,monospace;overflow-x:auto;white-space:pre}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:24px}
+.steps div{border-top:2px solid var(--line);padding-top:14px}
+.steps b{display:block;font-size:18px;font-weight:500;margin-bottom:6px}
+.steps p{color:var(--soft);font-size:15.5px}
+.contact{background:var(--ink);color:var(--bg);border:0}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center}
+.contact p{color:inherit;opacity:.8}
+.contact .btn{background:var(--y);color:var(--yink)}
+footer{font-size:13px;color:var(--soft);padding:24px 0}
+@media(max-width:860px){.hero .wrap,.proj,.contact .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){dl{grid-template-columns:minmax(0,1fr)}dt{margin-top:6px}}
+</style>
+</head>
+<body>
+
+
+<nav><div class="wrap">
+  <span class="me">Isaiah</span>
+  <span class="links"><a href="#services">Services</a><a href="#work">Work</a><a href="#samples">Samples</a><a href="#process">How I work</a><a href="#contact">Contact</a></span>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div>
+    <h1>I build software that does the repetitive work for you.</h1>
+    <p class="lead">Automation scripts, desktop tools, AI-powered workflows and Roblox game systems. Each project below is something I designed and built myself, tested before it ships.</p>
+    <a class="btn" href="#contact">Start a project</a><a class="btn alt" href="#work">See the work</a>
+  </div>
+  <figure class="draw" style="margin:0">
+    <svg viewBox="0 0 640 360" role="img" aria-labelledby="dt" style="color:var(--line)">
+      <title id="dt">System drawing of two of Isaiah's builds: a config-driven video pipeline and a map editor that exports to Roblox</title>
+      <defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+      <g style="color:var(--line)">
+      <text x="0" y="22">A. Content automation pipeline</text>
+      <rect class="hl" x="0" y="44" width="120" height="64"/><text x="14" y="72">Config file</text><text class="s" x="14" y="92">topic, style, length</text>
+      <path class="ar" d="M120 76H172" marker-end="url(#m)"/>
+      <rect class="box" x="174" y="44" width="140" height="64"/><text x="188" y="72">Generator scripts</text><text class="s" x="188" y="92">script, assets, edit</text>
+      <path class="ar" d="M314 76H366" marker-end="url(#m)"/>
+      <rect class="box" x="368" y="44" width="120" height="64"/><text x="382" y="72">Render</text><text class="s" x="382" y="92">vertical video</text>
+      <path class="ar" d="M488 76H540" marker-end="url(#m)"/>
+      <rect class="box" x="542" y="44" width="98" height="64"/><text x="556" y="72">Ready to</text><text x="556" y="90">post</text>
+      <path class="dim" d="M0 126H640"/><text class="s" x="0" y="144">one config in, a batch of finished short videos out</text>
+
+      <text x="0" y="200">B. Standalone map editor for Roblox</text>
+      <rect class="box" x="0" y="222" width="150" height="64"/><text x="14" y="250">Map editor</text><text class="s" x="14" y="270">build the world</text>
+      <path class="ar" d="M150 254H212" marker-end="url(#m)"/>
+      <rect class="hl" x="214" y="222" width="150" height="64"/><text x="228" y="250">Exporter</text><text class="s" x="228" y="270">editor to Roblox format</text>
+      <path class="ar" d="M364 254H426" marker-end="url(#m)"/>
+      <rect class="box" x="428" y="222" width="212" height="64"/><text x="442" y="250">Roblox Studio</text><text class="s" x="442" y="270">map ready to play and script</text>
+      <path class="dim" d="M0 304H640"/><text class="s" x="0" y="322">worlds built outside Studio, then brought in</text>
+      </g>
+    </svg>
+    <figcaption class="cap">Two of the systems below, drawn as flows.</figcaption>
+  </figure>
+</div></header>
+
+<section id="services"><div class="wrap">
+  <div class="head"><h2>What I build</h2><p>Four kinds of work, scoped up front, delivered with clean commented code and steps to run it.</p></div>
+  <div class="svc">
+    <div><h3>Python scripts and automation</h3><p>Rename and sort files, clean and merge spreadsheets, build reports, pull data from APIs you're allowed to use.</p></div>
+    <div><h3>Custom desktop apps and tools</h3><p>Small Windows tools with a simple window and buttons, built around one workflow you repeat every day.</p></div>
+    <div><h3>Roblox game systems</h3><p>Luau systems for Roblox Studio: controllers, weapons and combat, inventories, shops, saving and UI.</p></div>
+    <div><h3>AI tools and pipelines</h3><p>Tools that put AI models to work: content generation from a config, an editor that learns your style, assistants for one job.</p></div>
+  </div>
+</div></section>
+
+<section id="work"><div class="wrap">
+  <div class="head"><h2>Selected work</h2><p>Each one lists the problem, what I built, the tools and where it stands today.</p></div>
+  <div id="projects"></div>
+</div></section>
+
+<section id="samples"><div class="wrap">
+  <div class="head"><h2>Sample tools</h2><p>Three small Python tools of the kind I build for clients. The output shown is from real runs on example files.</p></div>
+  <div class="samples">
+    <article class="sample">
+      <h3>Folder Sorter</h3>
+      <p style="margin-top:8px">Tidies a messy Downloads folder by sorting files into folders by type.</p>
+      <ul><li>Shows a preview before anything moves</li><li>Never overwrites: a second report.pdf becomes report (1).pdf</li><li>One command undoes the whole run</li></ul>
+<pre class="out">&gt; python folder_sorter.py Downloads --apply
+  Documents         3 files
+  Images            2 files
+  Spreadsheets      2 files
+  Archives          1 file
+  Video             1 file
+  ...
+Moved 13 files. Run with --undo to put them back.</pre>
+    </article>
+    <article class="sample">
+      <h3>Sheet Merger</h3>
+      <p style="margin-top:8px">Combines a folder of CSV and Excel files into one clean report with totals.</p>
+      <ul><li>Lines up columns even when headers are spelled differently</li><li>Removes empty rows and duplicates, fixes numbers like $1,250.00 and mixed date formats</li><li>Writes a formatted Excel file with a summary sheet</li></ul>
+<pre class="out">&gt; python sheet_merger.py sales --group-by Region --sum Amount
+  read north_dec.csv: 5 rows
+  read south_dec.csv: 2 rows
+  read west_and_east.xlsx / West: 2 rows
+  read west_and_east.xlsx / East: 1 rows
+Rows in: 10  empty removed: 1  duplicates removed: 1  rows out: 8
+Saved report.xlsx
+
+Summary sheet:  North 2,820.50   West 2,650.10
+                South 1,395.75   East   275.00
+                Total 7,141.35</pre>
+    </article>
+    <article class="sample">
+      <h3>Bulk Renamer</h3>
+      <p style="margin-top:8px">A desktop window for renaming many files at once, with a live preview and undo.</p>
+      <ul><li>Find and replace, prefix, suffix, case, numbering</li><li>Flags duplicate names and characters Windows won't allow before renaming</li><li>Undo last rename button</li></ul>
+<pre class="out">Rules: remove "IMG ", prefix 2026-12_, lowercase,
+       spaces to -, number from 001
+Holiday Party.jpg  -&gt;  2026-12_holiday-party_001.jpg
+IMG 0041.jpg       -&gt;  2026-12_0041_002.jpg
+IMG 0042.jpg       -&gt;  2026-12_0042_003.jpg</pre>
+    </article>
+  </div>
+</div></section>
+
+<section id="process"><div class="wrap">
+  <div class="head"><h2>How I work</h2></div>
+  <div class="steps">
+    <div><b>Scope first</b><p>You tell me the task. I confirm what I'll build, the price and the delivery date before you pay.</p></div>
+    <div><b>Build fast, test properly</b><p>I work quickly, then run and check everything myself on Windows before delivery.</p></div>
+    <div><b>Yours to keep</b><p>You get full commented source code, a short guide to run it, and a quick video of it working.</p></div>
+    <div><b>Honest about fit</b><p>If a task is bigger than it looks, or not a fit for me, I'll say so before you order.</p></div>
+  </div>
+</div></section>
+
+<section class="contact" id="contact"><div class="wrap">
+  <div>
+    <h2>Have a task you're tired of doing by hand?</h2>
+    <p style="margin-top:14px">Send me what you want automated or built, and I'll tell you what it takes.</p>
+    <p style="margin-top:10px">Email: <a href="mailto:isaiahmelofficial@gmail.com">isaiahmelofficial@gmail.com</a></p>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:0"><a class="btn" href="mailto:isaiahmelofficial@gmail.com">Email me</a></div>
+</div></section>
+
+<footer><div class="wrap">Isaiah · Software developer · Built and tested on Windows</div></footer>
+
+<script>
+{
+const P=[
+ {t:"Content automation pipeline",l:"A configurable system that turns a short config file into a steady batch of trend-style short videos.",
+  st:"In use",tags:["Scripting","Video automation","AI generation"],
+  prob:"Making short-form videos by hand takes hours per clip, and trends move faster than manual editing can keep up.",
+  built:"Custom scripts that read a configuration (topic, style, length and output settings) and produce finished videos with little manual work. Changing the config changes the output, so new formats take minutes, not a rebuild.",
+  res:"I use it to produce my own short-form content.",},
+ {t:"Standalone Roblox map editor",l:"My own world editor that builds maps outside Roblox Studio and exports them into Studio.",
+  st:"Built, adding AI generation",tags:["Tooling","Exporter","Roblox Studio"],
+  prob:"Building large, detailed maps inside Roblox Studio is slow, and its tools aren't made for laying out a whole world quickly.",
+  built:"A separate map editor with an exporter that converts what I build into a format Roblox Studio can load, so the map arrives ready to play and script. Next, I'm connecting a local AI model to generate new maps, guns and models for it.",
+  res:"Working editor and export path into Studio. I use it to build the maps for Rogue Horizon.",},
+ {t:"Rogue Horizon: multiplayer survival shooter",l:"A multiplayer looter-shooter for Roblox, built as a persistent world where players scavenge, fight and earn standing with six factions.",
+  st:"Core systems built",tags:["Luau","Roblox Studio","Multiplayer game systems"],
+  prob:"Most Roblox shooters feel light and shallow. I wanted grounded, weighty gunplay inside a full survival loop: go out, loot, fight or sneak, return stronger.",
+  built:"Server-checked gunplay with headshots, limb damage and armor plates, plus my own gun creator tool (8 weapon types so far). A 30-slot inventory with weapon wheel, quick slots, ammo types and stash. Looting with search and rarity reveal, crafting, death and respawn. Enemy AI with senses, cover, group tactics, patrols and difficulty tiers, kept within performance caps. A six-faction reputation system with saved standing per player, witness-based reputation, faction prices, dialogue and world events. An in-game tuning panel with presets and a release lock.",
+  res:"Combat, loot, AI and factions are built. Quests, trading and the economy are next.",},
+
+ {t:"Self-learning video editor",l:"A standalone editing app that learns your style from the clips you keep and the ones you cut.",
+  st:"Working",tags:["Standalone app","Learns from your edits","Optional API boost"],
+  prob:"Cutting raw footage down to the good parts takes hours, and generic auto-edit tools don't know what you'd actually keep.",
+  built:"A standalone editor that learns on its own: every time you keep or remove a clip, it gets better at predicting your next cuts. Add your own AI API key and it learns your specific style faster.",
+  res:"Runs standalone today and improves with every edit.",}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById("projects").innerHTML=P.map(p=>`
+<article class="proj">
+  <div>
+    <h3>${esc(p.t)}</h3>
+    <p style="color:var(--soft);margin-top:8px">${esc(p.l)}</p>
+    <div class="meta"><span class="tag st">${esc(p.st)}</span>${p.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>
+    <dl><dt>Problem</dt><dd>${esc(p.prob)}</dd><dt>What I built</dt><dd>${esc(p.built)}</dd><dt>Where it stands</dt><dd>${esc(p.res)}</dd></dl>
+  </div>
+</article>`).join("");
+}
+</script>
+</body>
+</html>
