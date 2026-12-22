@@ -166,8 +166,7 @@ nav .me{font-size:16px;white-space:nowrap}
       <h2>Order on Fiverr</h2>
       <p>Fixed-price gigs with a clear scope, paid and delivered through Fiverr.</p>
       <ul><li>Python scripts and automation</li><li>Small desktop tools</li><li>Roblox game systems</li></ul>
-      <a class="btn" id="fiverr-btn" href="#" aria-disabled="true">See my Fiverr gigs</a>
-      <span class="soon" id="fiverr-soon">My Fiverr gigs are coming soon. Until then, send a custom inquiry.</span>
+      <a class="btn" id="fiverr-btn" href="https://www.fiverr.com/codenametoasty" target="_blank" rel="noopener">See my Fiverr gigs</a>
     </div>
     <div class="path on">
       <h2>Custom order</h2>
@@ -226,16 +225,15 @@ nav .me{font-size:16px;white-space:nowrap}
 <footer><div class="wrap">Foundry Nine · Software by Isaiah · Built and tested on Windows</div></footer>
 
 <script>
-// Settings: put the Fiverr profile link here once the gigs are live.
-const FIVERR_URL = "";
+// Settings: the Fiverr profile link.
+const FIVERR_URL = "https://www.fiverr.com/codenametoasty";
 // Optional: a form service address (for example a FormSubmit or Formspree link) so inquiries go straight to the inbox.
 const FORM_ENDPOINT = "https://formsubmit.co/ajax/isaiahmelofficial@gmail.com";
 const EMAIL = "isaiahmelofficial@gmail.com";
 document.getElementById("back").addEventListener("click",e=>{try{const r=new URL(document.referrer);if(r.origin===location.origin&&history.length>1){e.preventDefault();history.back();}}catch(_){}});
 
 const fb=document.getElementById("fiverr-btn");
-if(FIVERR_URL){fb.href=FIVERR_URL;fb.target="_blank";fb.rel="noopener";fb.removeAttribute("aria-disabled");document.getElementById("fiverr-soon").remove();}
-else fb.addEventListener("click",e=>e.preventDefault());
+if(FIVERR_URL)fb.href=FIVERR_URL;
 
 const f=document.getElementById("f"),err=document.getElementById("err"),done=document.getElementById("done");
 f.addEventListener("submit",async e=>{

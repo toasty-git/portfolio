@@ -54,7 +54,7 @@ def read_folder(folder: Path) -> tuple[pd.DataFrame, list[str]]:
 
 def clean(df: pd.DataFrame) -> tuple[pd.DataFrame, dict[str, int]]:
     stats = {"rows_in": len(df)}
-    df = df.apply(lambda s: s.str.strip() if s.dtype == object else s)
+    df = df.apply(lambda s: s.str.strip() if pd.api.types.is_string_dtype(s) else s)
     df = df.replace("", pd.NA)
     data_cols = [c for c in df.columns if c != "Source"]
     df = df.dropna(how="all", subset=data_cols)
